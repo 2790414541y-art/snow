@@ -1,6 +1,176 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#3b071a"><meta charset="utf-8"><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#310c17"><title>我们的圣诞节 ✧ Our Christmas</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffcf81' d='M12 0L15 8L24 10L16 15L19 24L12 19L5 24L8 15L0 10L9 8Z'/%3E%3C/svg%3E">  <script type="module" crossorigin src="./assets/index-BHGEtxn7.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffcf81' d='M12 0L15 8L24 10L16 15L19 24L12 19L5 24L8 15L0 10L9 8Z'/%3E%3C/svg%3E">  <script type="module" crossorigin src="./assets/index-4abd5fbc29.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/style-bFqv5R-7.css">
-</head>
-<body style="margin:0;background:#2c0b13"><div id="root"><main class="opening-card"><div class="spark">✧</div><h1>Our Christmas</h1><p>正在点亮圣诞树…</p></main></div></body></html>
+<style>.scratch-art.chocolate{display:grid;place-items:center;background:radial-gradient(ellipse at 48% 35%,#fff7e6,#f4d3a8)}
+.scratch-art.chocolate img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 8px 6px #5327044a)}
+.scratch-card.seen .chocolate img{width:96%;height:78%;align-self:start;filter:drop-shadow(0 3px 2px #53270440)}#globe-entry{position:fixed;inset:0;z-index:2147483600;width:100%;height:100%;padding:0;border:none;background:none;cursor:pointer;touch-action:manipulation;outline-offset:-5px}
+#globe-entry canvas{display:block;width:100%;height:100%}
+html.globe-wait .experience>:not(#landscape):not(.loading){visibility:hidden}
+html.globe-wait .experience{background:#3b071a url(./assets/snow-Dp2mjjwq.png) 22% center/cover}
+html.globe-wait #landscape{pointer-events:none;transform:scale(.001)}
+html.globe-wait .experience::before{content:"";position:absolute;inset:0 -100%;background:url(./assets/snow-Dp2mjjwq.png) no-repeat;background-size:max(100vw,177.6833vh) auto;background-position:var(--sky-left) center;transform:var(--tree-motion);pointer-events:none}
+</style></head>
+<body style="margin:0;background:#2c0b13"><div id="root"><main class="opening-card"><div class="spark">✧</div><h1>Our Christmas</h1><p>正在点亮圣诞树…</p></main></div><script>;(()=>{
+ if(!/^#[a-zA-Z0-9_-]{22}$/.test(location.hash))return
+ const root=document.documentElement,app=document.querySelector('#root'),button=document.createElement('button'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+ if(!ctx)return
+ button.id='globe-entry';button.setAttribute('aria-label','轻触水晶球，走进雪夜');button.append(canvas)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let W,H,origin=0,tree,frame,scale,last=-100
+ const {sin,cos,PI,max,min,sqrt,pow,abs,exp}=Math, tau=2*PI
+const sat=t=>max(0,min(1,t)),mix=(a,b,t)=>a+(b-a)*t
+function S(t,a,b){let k=sat((t-a)/(b-a));return k*k*(3-2*k)}
+const white='#fff1d0',gold='#ffd48d'
+let seed=12345
+const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+const stars=Array.from({length:380},()=>[rnd(),rnd(),rnd(),rnd(),rnd()])
+const layer=(alpha,f)=>{if(alpha<=0)return;ctx.save();ctx.globalAlpha*=sat(alpha);f();ctx.restore()}
+function gradient(g,colors){colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+const line=(x,y,x2,y2,...cols)=>gradient(ctx.createLinearGradient(x,y,x2,y2),cols)
+const rad=(x,y,r,...cols)=>gradient(ctx.createRadialGradient(x,y,0,x,y,r),cols)
+function ellipse(x,y,r,h,c,angle=0){ctx.beginPath();ctx.ellipse(x,y,r,h,angle,0,tau);ctx.fillStyle=c;ctx.fill()}
+function dot(x,y,r,c){ellipse(x,y,r,r,c)}
+function glow(x,y,r,col='#ffbd63'){dot(x,y,r,rad(x,y,r,col+'ee',col+'45',col+'10',col+'00'))}
+function path(d,c,s,w=1){const p=typeof d==='string'?new Path2D(d):d;if(c){ctx.fillStyle=c;ctx.fill(p)}if(s){ctx.strokeStyle=s;ctx.lineWidth=w;ctx.stroke(p)}}
+function box(x,y,w,h,c,r=0,b,l){const p=new Path2D();p.roundRect(x,y,w,h,r);path(p,c,b,l)}
+function text(str,x,y,size,font='serif',color=white,track=0){
+ ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font==='en'?'italic '+size+'px Georgia,serif':size+'px '+font+',serif'
+ if(track){let arr=Array.from(str),d=size+track;arr.forEach((s,i)=>ctx.fillText(s,x+(i-(arr.length-1)/2)*d,y))}
+ else ctx.fillText(str,x,y)
+}
+function spark(x,y,r,c=white){
+ ctx.save();ctx.translate(x,y);ctx.scale(r*.75,r)
+ path('M0 -1 Q.06 -.07 1 0 Q.06 .07 0 1 Q-.06 .07 -1 0 Q-.06 -.07 0 -1',c);ctx.restore()
+}
+function glitter(x,y,r,a=1){layer(a,()=>{glow(x,y,r*2);spark(x,y,r,'#fffbe3');dot(x,y,r*.1,'white')})}
+function snow(n,t,p=0){
+ for(let i=0;i<n;i++){
+  const [a,b,c,d,e]=stars[i],angle=t*.7+d*12
+  const x=(a*400+sin(angle)*12+50*p*sin(4*t+c*9)+420)%400-20
+  const y=((b*810+ (11+17*c)*t+140*p*sin(c*8+2*t)+810)%810)-45
+  const r=.32+c**3*1.38+e**16*4
+  layer((.33+.21*sin(2*angle))*(r>2?.56:1),()=>r>2?glow(x,y,r*1.8,'#ffead0'):dot(x,y,r,white))
+ }
+}
+const paper=document.createElement('canvas');paper.width=paper.height=256
+const noise=paper.getContext('2d'),pixels=noise.createImageData(256,256)
+for(let k=0;k<pixels.data.length;k+=4){pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=rnd()>.5?255:0;pixels.data[k+3]=rnd()*13}
+noise.putImageData(pixels,0,0)
+const grain=ctx.createPattern(paper,'repeat')
+function velvet(t){
+ box(180-W/2,360-H/2,W,H,rad(176,322,425,'#95243e','#67102b','#3b0719','#19030b'))
+ box(180-W/2,360-H/2,W,H,line(0,0,0,720,'#24000882','#5e051900','#27000c7d'))
+ for(let i=0;i<35;i++){
+  let [a,b,c,d]=stars[i]
+  let x=(a<.5?a*.5:.5+a*.5)*360+8*sin(t*.4+i),y=b*720+8*cos(t*.5+i),r=4+d*38
+  layer((.06+.08*sin(t+i)**2)*(.3+c),()=>{glow(x,y,r*2,'#ff893c');dot(x,y,r*.49,'#ffb65455')})
+ }
+ layer(.36,()=>box(180-W/2,360-H/2,W,H,grain));snow(136,t)
+}
+function heading(y,cn){
+ text('Our Christmas',180,y,36,'en')
+ text(cn,180,y+40,14,'serif',gold,2)
+}
+function prompt(y,str,t){
+ const r=ctx.measureText(str).width
+ layer(.88+.12*sin(t*2.1),()=>{
+  text(str,180,y,17,'InkXiaolai',white,1)
+  const d=str.length*9+18
+  for(const s of [-1,1]){let x=180+d*s;spark(x,y,4.5,gold);box(x+6*s,y-.35,24*s,.7,line(x,y,x+30*s,y,gold,'#ffda8b00'))}
+ })
+}
+function sprig(x,y,a,k=1,col='#ffcc7f'){
+ ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(k,k)
+ path('M0 0 Q15 -3 49 -31',null,col,.85)
+ for(let i=0;i<6;i++){
+  let px=8+i*6.4,py=-px*(.27+px*.0075)
+  for(let d of [-1,1]){
+   let angle=-.54+d*(.59+.07*sin(i)),l=7.3-i*.46
+   ellipse(px+cos(angle)*l,py+sin(angle)*l,l,1.7,col,angle)
+  }
+ }
+ for(let i=0;i<3;i++)dot(12+i*5,-16+i%2*4,1.85,col)
+ ctx.restore()
+}
+function globe(t,clock,img){
+ const shake=sin(16*t)*.052*S(t,0,.2)*(1-S(t,.25,.94))
+ const dive=S(t,.61,2.81),glass=1-S(t,1.42,2.98)
+ const cx=180,cy=mix(329,360,dive),r=136+Math.max(306,Math.hypot(W,H)/2-120)*pow(dive,3)
+ layer(1-S(t,.2,.87),()=>{heading(98,'把这一夜，藏进雪里');prompt(568,'轻触水晶球，走进雪夜',clock)})
+ ctx.save();ctx.translate(cx,cy+132);ctx.rotate(shake);ctx.translate(0,-132)
+ ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.clip()
+ ctx.clearRect(-r,-r,2*r,2*r);ctx.save();ctx.translate(-180,-360);snow(318,clock,S(t,0,.6)*(1-S(t,.69,2.97)));ctx.restore()
+ layer(glass,()=>{
+  const lens=ctx.createRadialGradient(-.1*r,-.12*r,.4*r,0,0,r)
+  ;[[0,'#ffe8cd00'],[.59,'#ffe8cd0a'],[.79,'#14032144'],[.88,'#f5e2ff36'],[.96,'#ffc17c66'],[1,'#ffffefb0']].forEach(([k,col])=>lens.addColorStop(k,col))
+  dot(0,0,r,lens)
+  ctx.scale(r/136,r/136)
+  path('M-120 -34 Q-91 -130 10 -128 Q-78 -111 -99 -38 Q-117 -18 -120 -34Z',line(-119,-74,-1,-94,'#ffedd440','#fffcedcf','#fff5d900'))
+  path('M80 -97 Q147 -42 115 42 Q125 -27 80 -97Z',line(89,-98,114,51,'#ffecce00','#fff5dab0','#ffffff07'))
+  ellipse(-98,-65,19,5,'#fff9e973',-.98)
+  ellipse(81,78,34,4,'#fff8d87a',-.71)
+  ellipse(-113,26,4,16,'#fff6fb38',-.3)
+  path('M-111 85 Q-80 76 -42 92 Q-6 108 54 88 Q94 73 130 86 L140 150 H-130Z',line(0,84,0,132,'#fff1df','#ddaf9b','#661732'))
+ })
+ ctx.restore()
+ layer(glass,()=>{
+  ctx.scale(r/136,r/136)
+  const metal=line(-112,0,112,0,'#6b300c','#ffd88d','#fff6c4','#cf7f26','#9e4919','#ffdc91','#823912')
+  ellipse(0,155,138,15,rad(0,155,137,'#29000d','#25060a11'))
+  const ring=new Path2D();ring.arc(0,0,135.5,0,tau);path(ring,null,'#ffe1b7be',.8)
+  box(-94,98,188,10,metal,5)
+  path('M-88 107 L-104 145 H104 L88 107Z',line(-112,0,112,0,'#350409','#af3643','#731329','#530b1e','#981630','#350209'),metal,1)
+  box(-109,142,218,9,metal,4);box(-114,150,228,6,metal,3)
+  box(-98,112,196,1,metal);box(-99,137,198,1,metal)
+  for(let d of [-1,1]){ctx.save();ctx.scale(d,1);sprig(39,129,.29,.64);spark(81,124,4,gold);ctx.restore()}
+  text('25 DEC',0,125,14,'en',gold)
+  glitter(-98,-91,9+4*cos(clock*2));glitter(68,98,7)
+ })
+ ctx.restore()
+
+}
+
+ function done(){
+  cancelAnimationFrame(frame);button.remove();root.classList.remove('globe-wait');app.inert=false
+  if(tree)tree.style.transform='';app.style.removeProperty('--sky-left');app.style.removeProperty('--tree-motion')
+  observer.disconnect()
+ }
+ function step(now){
+  try{
+   const t=origin?max(0,(now-origin)/1000):0
+   if(t>=(reduced?.28:2.98))return done()
+   frame=requestAnimationFrame(step)
+   if(!origin&&now-last<41)return
+   last=now
+   const w=innerWidth,h=innerHeight,dpr=min(devicePixelRatio||1,2,Math.sqrt(2600000/(w*h)))
+   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+   scale=min(w/340,h/695);W=w/scale;H=h/scale
+   const a=w/h
+   const fit=max(6.52/(a<.8?.653:.787),4.97/a)
+   const dive=S(t,.61,2.81),s=mix(36.3*fit/H,1,dive)
+   const shake=sin(16*t)*.052*S(t,0,.2)*(1-S(t,.25,.94))
+   tree.style.transform='translate('+132*sin(shake)*scale+'px,'+(-31*(1-dive)*scale)+'px) rotate('+shake+'rad) scale('+s+')'
+   app.style.setProperty('--sky-left',(w+(w-max(w,h*1672/941))*(a<.88?.22:.5))+'px')
+   app.style.setProperty('--tree-motion',tree.style.transform)
+   if(origin&&reduced){button.style.opacity=1-t/.28;return}
+   ctx.setTransform(scale*dpr,0,0,scale*dpr,(w/2-180*scale)*dpr,(h/2-360*scale)*dpr)
+   ctx.lineJoin='round'
+   const clock=reduced?0:now/1000
+   velvet(clock);globe(t,clock)
+  }catch(e){done()}
+ }
+ function start(){
+  tree=app.querySelector('#landscape')
+  if(!tree||app.querySelector('.loading'))return
+  observer.disconnect()
+  document.body.append(button);app.inert=true
+  button.onclick=()=>{if(!origin)origin=performance.now()}
+  document.fonts.load('17px InkXiaolai').catch(()=>{})
+  step(performance.now())
+ }
+ const observer=new MutationObserver(start)
+ root.classList.add('globe-wait');observer.observe(app,{subtree:true,childList:true});start()
+})()
+
+</script></body></html>
